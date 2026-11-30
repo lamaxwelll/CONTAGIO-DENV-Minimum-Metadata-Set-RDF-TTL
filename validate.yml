@@ -1,0 +1,21 @@
+name: Validate Turtle and SHACL
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: pip install "rdflib>=7,<8" "pyshacl>=0.26,<1"
+      - name: Parse all Turtle files and validate the example
+        run: python scripts/validate.py

@@ -1,0 +1,445 @@
+# =====================================================================
+# CONTAGIO arboviral study metadata elements v0.1.0: SHACL shapes
+# One node shape on dcat:Dataset gathers every element's property shape.
+# These shapes add CONTAGIO constraints on top of HealthDCAT-AP Release 8;
+# they do not replace the official Release 8 shapes. Run both.
+#
+# Validator quirks carried over from the implementation guide (Section 5):
+# - Catalog-as-Dataset: if dcat2.ttl is loaded, dcat:Catalog is a subclass
+#   of dcat:Dataset and this node shape will also target catalogue nodes.
+#   Validate dataset-level graphs only (guide 5.3).
+# - dpv-pd: Release 8 requires https://w3id.org/dpv/dpv-pd# IRIs (5.5).
+# - SPDX: DCAT-AP 3.0.1 checksum-algorithm pattern defect (5.4).
+#
+# Severity rule: Critical elements are Violations, except where the value
+# set allows a 'not available' or 'not registered' answer, or the value
+# may legitimately be absent (ongoing study, non-specific case
+# definitions). There, presence is a Warning and format is a Violation.
+# =====================================================================
+
+@prefix rdf:          <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:         <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:          <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct:          <http://purl.org/dc/terms/> .
+@prefix dcat:         <http://www.w3.org/ns/dcat#> .
+@prefix dcatap:       <http://data.europa.eu/r5r/> .
+@prefix healthdcatap: <http://healthdataportal.eu/ns/health#> .
+@prefix foaf:         <http://xmlns.com/foaf/0.1/> .
+@prefix vcard:        <http://www.w3.org/2006/vcard/ns#> .
+@prefix prov:         <http://www.w3.org/ns/prov#> .
+@prefix odrl:         <http://www.w3.org/ns/odrl/2/> .
+@prefix dpv:          <https://w3id.org/dpv#> .
+@prefix dpv-pd:       <https://w3id.org/dpv/dpv-pd#> .
+@prefix adms:         <http://www.w3.org/ns/adms#> .
+@prefix spdx:         <http://spdx.org/rdf/terms#> .
+@prefix skos:         <http://www.w3.org/2004/02/skos/core#> .
+@prefix cv:           <http://data.europa.eu/m8g/> .
+@prefix geodcatap:    <http://data.europa.eu/930/> .
+@prefix dqv:          <http://www.w3.org/ns/dqv#> .
+@prefix oa:           <http://www.w3.org/ns/oa#> .
+@prefix csvw:         <http://www.w3.org/ns/csvw#> .
+@prefix eli:          <http://data.europa.eu/eli/ontology#> .
+@prefix time:         <http://www.w3.org/2006/time#> .
+@prefix ex:           <https://catalogue.example.org/id/> .
+# Additions for this repository
+@prefix proj:         <https://w3id.org/contagio/terms#> .
+@prefix sh:           <http://www.w3.org/ns/shacl#> .
+@prefix owl:          <http://www.w3.org/2002/07/owl#> .
+@prefix schema:       <https://schema.org/> .
+
+proj:DatasetShape
+    a sh:NodeShape ;
+    rdfs:label "CONTAGIO required study metadata (v0.1.0)"@en ;
+    sh:targetClass dcat:Dataset ;
+    sh:property proj:shape-study_title ,
+        proj:shape-study_id_doi ,
+        proj:shape-study_registry_id ,
+        proj:shape-target_arboviruses ,
+        proj:shape-countries_of_conduct ,
+        proj:shape-study_start_date ,
+        proj:shape-study_end_date ,
+        proj:shape-study_end_date-format ,
+        proj:shape-study_population_size_enrolled ,
+        proj:shape-enrolment_inclusion_criteria_met ,
+        proj:shape-enrolment_exclusion_criteria ,
+        proj:shape-naat_performed ,
+        proj:shape-naat_method ,
+        proj:shape-serology_igm_performed ,
+        proj:shape-serology_igg_performed ,
+        proj:shape-ns1_rdt_performed ,
+        proj:shape-case_status_definitions ,
+        proj:shape-case_status_definitions-format ,
+        proj:shape-study_doi ,
+        proj:shape-dataset_landing_page_url ,
+        proj:shape-dataset_landing_page_url-format ,
+        proj:shape-clinicaltrials_gov_id ,
+        proj:shape-clinicaltrials_gov_id-format ,
+        proj:shape-who_ictrp_id ,
+        proj:shape-lead_institution_ror_id ,
+        proj:shape-principal_investigator_orcid ,
+        proj:shape-funder_name ,
+        proj:shape-healthdcatap_dataset_type ,
+        proj:shape-healthdcatap_dataset_type-category ,
+        proj:shape-healthdcatap_health_theme .
+
+proj:shape-study_title
+    a sh:PropertyShape ;
+    sh:path dct:title ;
+    sh:nodeKind sh:Literal ;
+    sh:minCount 1 ;
+    sh:severity sh:Violation ;
+    sh:name "Study Title"@en ;
+    sh:description "Full official title of the study or cohort as registered or published."@en ;
+    sh:message "CONTAGIO 1.1 study_title is missing or has an invalid value."@en ;
+    rdfs:isDefinedBy proj:element-study_title .
+
+proj:shape-study_id_doi
+    a sh:PropertyShape ;
+    sh:path dct:relation ;
+    sh:qualifiedValueShape [
+        sh:nodeKind sh:IRI ;
+        sh:not [ sh:or ( [ sh:pattern "^https://clinicaltrials\\.gov/study/NCT[0-9]{8}$" ] [ sh:pattern "^https://trialsearch\\.who\\.int/Trial2\\.aspx\\?TrialID=\\S+$" ] ) ]
+    ] ;
+    sh:qualifiedMinCount 1 ;
+    sh:severity sh:Violation ;
+    sh:name "Study DOI / Persistent Identifier"@en ;
+    sh:description "Digital Object Identifier or other persistent identifier assigned to the study protocol, CRF, publication (see reuse section for dataset DOI)"@en ;
+    sh:message "CONTAGIO 1.2 study_id_doi is missing or has an invalid value."@en ;
+    rdfs:isDefinedBy proj:element-study_id_doi .
+
+proj:shape-study_registry_id
+    a sh:PropertyShape ;
+    sh:path dct:relation ;
+    sh:qualifiedValueShape [ sh:or ( [ sh:pattern "^https://clinicaltrials\\.gov/study/NCT[0-9]{8}$" ] [ sh:pattern "^https://trialsearch\\.who\\.int/Trial2\\.aspx\\?TrialID=\\S+$" ] ) ] ;
+    sh:qualifiedMinCount 1 ;
+    sh:severity sh:Warning ;
+    sh:name "Clinical Trial / Registry ID"@en ;
+    sh:description "Registration number in ClinicalTrials.gov (NCT) or WHO ICTRP or equivalent national registry."@en ;
+    sh:message "CONTAGIO 1.3 study_registry_id is missing."@en ;
+    rdfs:isDefinedBy proj:element-study_registry_id .
+
+proj:shape-target_arboviruses
+    a sh:PropertyShape ;
+    sh:path dct:subject ;
+    sh:qualifiedValueShape [ sh:nodeKind sh:IRI ; sh:pattern "^http://purl\\.obolibrary\\.org/obo/NCBITaxon_[0-9]+$" ] ;
+    sh:qualifiedMinCount 1 ;
+    sh:severity sh:Violation ;
+    sh:name "Target Arbovirus(es)"@en ;
+    sh:description "Arboviral pathogen(s) targeted for detection and/or characterisation in this study. Select all that apply."@en ;
+    sh:message "CONTAGIO 1.4 target_arboviruses is missing or has an invalid value."@en ;
+    rdfs:isDefinedBy proj:element-target_arboviruses .
+
+proj:shape-countries_of_conduct
+    a sh:PropertyShape ;
+    sh:path dct:spatial ;
+    sh:qualifiedValueShape [ sh:nodeKind sh:IRI ; sh:pattern "^http://publications\\.europa\\.eu/resource/authority/country/[A-Z]{3}$" ] ;
+    sh:qualifiedMinCount 1 ;
+    sh:severity sh:Violation ;
+    sh:name "Countries of Conduct"@en ;
+    sh:description "ISO 3166-1 alpha-2 country code(s) where study fieldwork was conducted. Multi-select."@en ;
+    sh:message "CONTAGIO 1.7 countries_of_conduct is missing or has an invalid value."@en ;
+    rdfs:isDefinedBy proj:element-countries_of_conduct .
+
+proj:shape-study_start_date
+    a sh:PropertyShape ;
+    sh:path ( dct:temporal dcat:startDate ) ;
+    sh:datatype xsd:date ;
+    sh:minCount 1 ;
+    sh:severity sh:Violation ;
+    sh:name "Study Start Date"@en ;
+    sh:description "Date of first participant enrolment or commencement of data collection (ISO 8601)."@en ;
+    sh:message "CONTAGIO 1.8 study_start_date is missing or has an invalid value."@en ;
+    rdfs:isDefinedBy proj:element-study_start_date .
+
+proj:shape-study_end_date
+    a sh:PropertyShape ;
+    sh:path ( dct:temporal dcat:endDate ) ;
+    sh:minCount 1 ;
+    sh:severity sh:Warning ;
+    sh:name "Study End Date"@en ;
+    sh:description "Date of last participant follow-up visit or data collection closure (ISO 8601)."@en ;
+    sh:message "CONTAGIO 1.9 study_end_date is missing."@en ;
+    rdfs:isDefinedBy proj:element-study_end_date .
+
+proj:shape-study_end_date-format
+    a sh:PropertyShape ;
+    sh:path ( dct:temporal dcat:endDate ) ;
+    sh:datatype xsd:date ;
+    sh:severity sh:Violation ;
+    sh:name "Study End Date"@en ;
+    sh:description "Date of last participant follow-up visit or data collection closure (ISO 8601)."@en ;
+    sh:message "CONTAGIO 1.9 study_end_date has an invalid value."@en ;
+    rdfs:isDefinedBy proj:element-study_end_date .
+
+proj:shape-study_population_size_enrolled
+    a sh:PropertyShape ;
+    sh:path healthdcatap:numberOfUniqueIndividuals ;
+    sh:datatype xsd:nonNegativeInteger ;
+    sh:minInclusive 1 ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:severity sh:Violation ;
+    sh:name "Total Enrolled Population Size"@en ;
+    sh:description "Total number of participants enrolled into the study or cohort (integer)."@en ;
+    sh:message "CONTAGIO 1.12 study_population_size_enrolled is missing or has an invalid value."@en ;
+    rdfs:isDefinedBy proj:element-study_population_size_enrolled .
+
+proj:shape-enrolment_inclusion_criteria_met
+    a sh:PropertyShape ;
+    sh:path proj:inclusionCriteria ;
+    sh:nodeKind sh:Literal ;
+    sh:minCount 1 ;
+    sh:severity sh:Violation ;
+    sh:name "Enrolment Inclusion Criteria Met"@en ;
+    sh:description "Free-text description of study-specific inclusion criteria confirmed at enrolment."@en ;
+    sh:message "CONTAGIO 2.11 enrolment_inclusion_criteria_met is missing or has an invalid value."@en ;
+    rdfs:isDefinedBy proj:element-enrolment_inclusion_criteria_met .
+
+proj:shape-enrolment_exclusion_criteria
+    a sh:PropertyShape ;
+    sh:path proj:exclusionCriteria ;
+    sh:nodeKind sh:Literal ;
+    sh:minCount 1 ;
+    sh:severity sh:Violation ;
+    sh:name "Enrolment Exclusion Criteria"@en ;
+    sh:description "Free-text description of exclusion criteria assessed at enrolment."@en ;
+    sh:message "CONTAGIO 2.12 enrolment_exclusion_criteria is missing or has an invalid value."@en ;
+    rdfs:isDefinedBy proj:element-enrolment_exclusion_criteria .
+
+proj:shape-naat_performed
+    a sh:PropertyShape ;
+    sh:path ( healthdcatap:hasVariables csvw:table csvw:column ) ;
+    sh:qualifiedValueShape [
+        sh:property [ sh:path csvw:name ; sh:hasValue "naat_performed" ] ,
+                    [ sh:path csvw:datatype ; sh:hasValue "boolean" ]
+    ] ;
+    sh:qualifiedMinCount 1 ;
+    sh:severity sh:Violation ;
+    sh:name "NAAT Performed"@en ;
+    sh:description "Whether a nucleic acid amplification test for the target arbovirus was performed on this participant."@en ;
+    sh:message "CONTAGIO 5.2 naat_performed is missing or has an invalid value."@en ;
+    rdfs:isDefinedBy proj:element-naat_performed .
+
+proj:shape-naat_method
+    a sh:PropertyShape ;
+    sh:path ( healthdcatap:hasVariables csvw:table csvw:column ) ;
+    sh:qualifiedValueShape [
+        sh:property [ sh:path csvw:name ; sh:hasValue "naat_method" ] ,
+                    [ sh:path csvw:datatype ; sh:hasValue "string" ]
+    ] ;
+    sh:qualifiedMinCount 1 ;
+    sh:severity sh:Violation ;
+    sh:name "NAAT Method"@en ;
+    sh:description "Specific nucleic acid amplification method used."@en ;
+    sh:message "CONTAGIO 5.3 naat_method is missing or has an invalid value."@en ;
+    rdfs:isDefinedBy proj:element-naat_method .
+
+proj:shape-serology_igm_performed
+    a sh:PropertyShape ;
+    sh:path ( healthdcatap:hasVariables csvw:table csvw:column ) ;
+    sh:qualifiedValueShape [
+        sh:property [ sh:path csvw:name ; sh:hasValue "serology_igm_performed" ] ,
+                    [ sh:path csvw:datatype ; sh:hasValue "boolean" ]
+    ] ;
+    sh:qualifiedMinCount 1 ;
+    sh:severity sh:Violation ;
+    sh:name "IgM Serology Performed"@en ;
+    sh:description "Whether anti-arbovirus IgM serology was performed on this participant."@en ;
+    sh:message "CONTAGIO 5.6 serology_igm_performed is missing or has an invalid value."@en ;
+    rdfs:isDefinedBy proj:element-serology_igm_performed .
+
+proj:shape-serology_igg_performed
+    a sh:PropertyShape ;
+    sh:path ( healthdcatap:hasVariables csvw:table csvw:column ) ;
+    sh:qualifiedValueShape [
+        sh:property [ sh:path csvw:name ; sh:hasValue "serology_igg_performed" ] ,
+                    [ sh:path csvw:datatype ; sh:hasValue "boolean" ]
+    ] ;
+    sh:qualifiedMinCount 1 ;
+    sh:severity sh:Violation ;
+    sh:name "IgG Serology Performed"@en ;
+    sh:description "Whether anti-arbovirus IgG serology was performed on this participant."@en ;
+    sh:message "CONTAGIO 5.8 serology_igg_performed is missing or has an invalid value."@en ;
+    rdfs:isDefinedBy proj:element-serology_igg_performed .
+
+proj:shape-ns1_rdt_performed
+    a sh:PropertyShape ;
+    sh:path ( healthdcatap:hasVariables csvw:table csvw:column ) ;
+    sh:qualifiedValueShape [
+        sh:property [ sh:path csvw:name ; sh:hasValue "ns1_rdt_performed" ] ,
+                    [ sh:path csvw:datatype ; sh:hasValue "boolean" ]
+    ] ;
+    sh:qualifiedMinCount 1 ;
+    sh:severity sh:Violation ;
+    sh:name "NS1 Rapid Diagnostic Test Performed"@en ;
+    sh:description "Whether an NS1 antigen rapid diagnostic test was performed on this participant."@en ;
+    sh:message "CONTAGIO 5.10 ns1_rdt_performed is missing or has an invalid value."@en ;
+    rdfs:isDefinedBy proj:element-ns1_rdt_performed .
+
+proj:shape-case_status_definitions
+    a sh:PropertyShape ;
+    sh:path proj:caseDefinitionScheme ;
+    sh:minCount 1 ;
+    sh:severity sh:Warning ;
+    sh:name "Define case definitions if study specific"@en ;
+    sh:description "Provide description of case definitions if these are study specific"@en ;
+    sh:message "CONTAGIO 7.2 case_status_definitions is missing."@en ;
+    rdfs:isDefinedBy proj:element-case_status_definitions .
+
+proj:shape-case_status_definitions-format
+    a sh:PropertyShape ;
+    sh:path proj:caseDefinitionScheme ;
+    sh:maxCount 1 ;
+    sh:class skos:ConceptScheme ;
+    sh:node [
+        sh:property [
+            sh:path skos:hasTopConcept ;
+            sh:minCount 1 ;
+            sh:node [
+                sh:property [ sh:path skos:definition ; sh:minCount 1 ] ,
+                            [ sh:path skos:exactMatch ; sh:minCount 1 ; sh:maxCount 1 ;
+                              sh:in ( proj:case-status-confirmed proj:case-status-probable proj:case-status-suspected proj:case-status-indeterminate proj:case-status-excluded ) ]
+            ]
+        ]
+    ] ;
+    sh:severity sh:Violation ;
+    sh:name "Define case definitions if study specific"@en ;
+    sh:description "Provide description of case definitions if these are study specific"@en ;
+    sh:message "CONTAGIO 7.2 case_status_definitions has an invalid value."@en ;
+    rdfs:isDefinedBy proj:element-case_status_definitions .
+
+proj:shape-study_doi
+    a sh:PropertyShape ;
+    sh:path adms:identifier ;
+    sh:qualifiedValueShape [ sh:property [ sh:path skos:notation ; sh:minCount 1 ; sh:pattern "^10\\.[0-9]{4,9}/\\S+$" ] ] ;
+    sh:qualifiedMinCount 1 ;
+    sh:severity sh:Warning ;
+    sh:name "Dataset DOI"@en ;
+    sh:description "Digital Object Identifier assigned to the primary study dataset (N/A if not available)."@en ;
+    sh:message "CONTAGIO 12.1 study_doi is missing."@en ;
+    rdfs:isDefinedBy proj:element-study_doi .
+
+proj:shape-dataset_landing_page_url
+    a sh:PropertyShape ;
+    sh:path dcat:landingPage ;
+    sh:minCount 1 ;
+    sh:severity sh:Warning ;
+    sh:name "Dataset Landing Page URL"@en ;
+    sh:description "HTTPS URL of the human-readable landing page for the dataset (e.g. repository record)."@en ;
+    sh:message "CONTAGIO 12.2 dataset_landing_page_url is missing."@en ;
+    rdfs:isDefinedBy proj:element-dataset_landing_page_url .
+
+proj:shape-dataset_landing_page_url-format
+    a sh:PropertyShape ;
+    sh:path dcat:landingPage ;
+    sh:nodeKind sh:IRI ;
+    sh:pattern "^https://" ;
+    sh:severity sh:Violation ;
+    sh:name "Dataset Landing Page URL"@en ;
+    sh:description "HTTPS URL of the human-readable landing page for the dataset (e.g. repository record)."@en ;
+    sh:message "CONTAGIO 12.2 dataset_landing_page_url has an invalid value."@en ;
+    rdfs:isDefinedBy proj:element-dataset_landing_page_url .
+
+proj:shape-clinicaltrials_gov_id
+    a sh:PropertyShape ;
+    sh:path dct:relation ;
+    sh:qualifiedValueShape [ sh:pattern "^https://clinicaltrials\\.gov/study/NCT[0-9]{8}$" ] ;
+    sh:qualifiedMinCount 1 ;
+    sh:severity sh:Warning ;
+    sh:name "ClinicalTrials.gov Registration ID"@en ;
+    sh:description "ClinicalTrials.gov registration number (NCT number) for the study."@en ;
+    sh:message "CONTAGIO 12.3 clinicaltrials_gov_id is missing."@en ;
+    rdfs:isDefinedBy proj:element-clinicaltrials_gov_id .
+
+proj:shape-clinicaltrials_gov_id-format
+    a sh:PropertyShape ;
+    sh:path dct:relation ;
+    sh:qualifiedValueShape [ sh:pattern "^https://clinicaltrials\\.gov/" ; sh:not [ sh:pattern "^https://clinicaltrials\\.gov/study/NCT[0-9]{8}$" ] ] ;
+    sh:qualifiedMaxCount 0 ;
+    sh:severity sh:Violation ;
+    sh:name "ClinicalTrials.gov Registration ID"@en ;
+    sh:description "ClinicalTrials.gov registration number (NCT number) for the study."@en ;
+    sh:message "CONTAGIO 12.3 clinicaltrials_gov_id has an invalid value."@en ;
+    rdfs:isDefinedBy proj:element-clinicaltrials_gov_id .
+
+proj:shape-who_ictrp_id
+    a sh:PropertyShape ;
+    sh:path dct:relation ;
+    sh:qualifiedValueShape [ sh:pattern "^https://trialsearch\\.who\\.int/Trial2\\.aspx\\?TrialID=\\S+$" ] ;
+    sh:qualifiedMinCount 1 ;
+    sh:severity sh:Warning ;
+    sh:name "WHO ICTRP Registration ID"@en ;
+    sh:description "WHO International Clinical Trials Registry Platform registration ID, if registered in an ICTRP-recognised primary registry."@en ;
+    sh:message "CONTAGIO 12.4 who_ictrp_id is missing."@en ;
+    rdfs:isDefinedBy proj:element-who_ictrp_id .
+
+proj:shape-lead_institution_ror_id
+    a sh:PropertyShape ;
+    sh:path dct:creator ;
+    sh:qualifiedValueShape [ sh:nodeKind sh:IRI ; sh:pattern "^https://ror\\.org/0[a-hj-km-np-tv-z0-9]{6}[0-9]{2}$" ] ;
+    sh:qualifiedMinCount 1 ;
+    sh:severity sh:Violation ;
+    sh:name "Lead Institution ROR ID"@en ;
+    sh:description "Research Organisation Registry (ROR) persistent identifier for the lead institution responsible for the study."@en ;
+    sh:message "CONTAGIO 12.5 lead_institution_ror_id is missing or has an invalid value."@en ;
+    rdfs:isDefinedBy proj:element-lead_institution_ror_id .
+
+proj:shape-principal_investigator_orcid
+    a sh:PropertyShape ;
+    sh:path prov:qualifiedAttribution ;
+    sh:qualifiedValueShape [
+        sh:property [ sh:path dcat:hadRole ; sh:hasValue <http://inspire.ec.europa.eu/metadata-codelist/ResponsiblePartyRole/principalInvestigator> ] ,
+                    [ sh:path prov:agent ; sh:minCount 1 ; sh:nodeKind sh:IRI ; sh:pattern "^https://orcid\\.org/[0-9]{4}-[0-9]{4}-[0-9]{4}-[0-9]{3}[0-9X]$" ]
+    ] ;
+    sh:qualifiedMinCount 1 ;
+    sh:severity sh:Violation ;
+    sh:name "Principal Investigator ORCID iD"@en ;
+    sh:description "ORCID persistent digital identifier for the principal investigator."@en ;
+    sh:message "CONTAGIO 12.6 principal_investigator_orcid is missing or has an invalid value."@en ;
+    rdfs:isDefinedBy proj:element-principal_investigator_orcid .
+
+proj:shape-funder_name
+    a sh:PropertyShape ;
+    sh:path ( schema:funder foaf:name ) ;
+    sh:nodeKind sh:Literal ;
+    sh:minCount 1 ;
+    sh:severity sh:Violation ;
+    sh:name "Funder Name"@en ;
+    sh:description "Name of the primary funding organisation or grant-awarding body for this study."@en ;
+    sh:message "CONTAGIO 12.8 funder_name is missing or has an invalid value."@en ;
+    rdfs:isDefinedBy proj:element-funder_name .
+
+proj:shape-healthdcatap_dataset_type
+    a sh:PropertyShape ;
+    sh:path ( prov:wasGeneratedBy dct:type ) ;
+    sh:qualifiedValueShape [ sh:nodeKind sh:IRI ; sh:pattern "^https://hdeu-dcat\\.data\\.health\\.europa\\.eu/resource/authority/health-activity/[A-Z_]+$" ] ;
+    sh:qualifiedMinCount 1 ;
+    sh:severity sh:Violation ;
+    sh:name "HealthDCAT-AP Dataset Type"@en ;
+    sh:description "Dataset type classification per the HealthDCAT-AP application profile vocabulary."@en ;
+    sh:message "CONTAGIO 12.14 healthdcatap_dataset_type is missing or has an invalid value."@en ;
+    rdfs:isDefinedBy proj:element-healthdcatap_dataset_type .
+
+proj:shape-healthdcatap_dataset_type-category
+    a sh:PropertyShape ;
+    sh:path healthdcatap:healthCategory ;
+    sh:nodeKind sh:IRI ;
+    sh:pattern "^https://hdeu-dcat\\.data\\.health\\.europa\\.eu/resource/authority/healthcategories/[A-Z]{4}$" ;
+    sh:minCount 1 ;
+    sh:severity sh:Violation ;
+    sh:name "HealthDCAT-AP Dataset Type"@en ;
+    sh:description "Dataset type classification per the HealthDCAT-AP application profile vocabulary."@en ;
+    sh:message "CONTAGIO 12.14 healthdcatap_dataset_type is missing or has an invalid value."@en ;
+    rdfs:isDefinedBy proj:element-healthdcatap_dataset_type .
+
+proj:shape-healthdcatap_health_theme
+    a sh:PropertyShape ;
+    sh:path healthdcatap:healthTheme ;
+    sh:nodeKind sh:IRI ;
+    sh:pattern "^https://hdeu-dcat\\.data\\.health\\.europa\\.eu/resource/authority/health-theme/[A-Z_]+$" ;
+    sh:minCount 1 ;
+    sh:severity sh:Violation ;
+    sh:name "HealthDCAT-AP Health Theme"@en ;
+    sh:description "Primary health theme category for this dataset per the HealthDCAT-AP controlled vocabulary."@en ;
+    sh:message "CONTAGIO 12.15 healthdcatap_health_theme is missing or has an invalid value."@en ;
+    rdfs:isDefinedBy proj:element-healthdcatap_health_theme .

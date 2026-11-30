@@ -1,0 +1,423 @@
+# =====================================================================
+# CONTAGIO arboviral study metadata elements v0.1.0: concept scheme and mappings
+# 25 elements with For Delphi = 0 (literature review and expert consultation).
+# Each element is a skos:Concept with one SKOS mapping triple to the
+# standard predicate it is serialised with. Standard properties are
+# treated as mapping targets (SKOS punning); see docs/mapping-methods.md.
+# =====================================================================
+
+@prefix rdf:          <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:         <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:          <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct:          <http://purl.org/dc/terms/> .
+@prefix dcat:         <http://www.w3.org/ns/dcat#> .
+@prefix dcatap:       <http://data.europa.eu/r5r/> .
+@prefix healthdcatap: <http://healthdataportal.eu/ns/health#> .
+@prefix foaf:         <http://xmlns.com/foaf/0.1/> .
+@prefix vcard:        <http://www.w3.org/2006/vcard/ns#> .
+@prefix prov:         <http://www.w3.org/ns/prov#> .
+@prefix odrl:         <http://www.w3.org/ns/odrl/2/> .
+@prefix dpv:          <https://w3id.org/dpv#> .
+@prefix dpv-pd:       <https://w3id.org/dpv/dpv-pd#> .
+@prefix adms:         <http://www.w3.org/ns/adms#> .
+@prefix spdx:         <http://spdx.org/rdf/terms#> .
+@prefix skos:         <http://www.w3.org/2004/02/skos/core#> .
+@prefix cv:           <http://data.europa.eu/m8g/> .
+@prefix geodcatap:    <http://data.europa.eu/930/> .
+@prefix dqv:          <http://www.w3.org/ns/dqv#> .
+@prefix oa:           <http://www.w3.org/ns/oa#> .
+@prefix csvw:         <http://www.w3.org/ns/csvw#> .
+@prefix eli:          <http://data.europa.eu/eli/ontology#> .
+@prefix time:         <http://www.w3.org/2006/time#> .
+@prefix ex:           <https://catalogue.example.org/id/> .
+# Additions for this repository
+@prefix proj:         <https://w3id.org/contagio/terms#> .
+@prefix sh:           <http://www.w3.org/ns/shacl#> .
+@prefix owl:          <http://www.w3.org/2002/07/owl#> .
+@prefix schema:       <https://schema.org/> .
+
+proj:MetadataElementScheme
+    a skos:ConceptScheme ;
+    dct:title "CONTAGIO arboviral study metadata elements: required set (literature review and expert consultation)"@en ;
+    dct:description "Metadata elements identified through a literature review and an expert consultation and required without Delphi rating (For Delphi = 0). Elements arising from the Delphi survey will be added in a later release."@en ;
+    owl:versionInfo "0.1.0" ;
+    rdfs:isDefinedBy <https://w3id.org/contagio/terms> .
+
+proj:source-literature-review-expert-consultation
+    a prov:Entity ;
+    rdfs:label "CONTAGIO literature review and expert consultation on arboviral study metadata (2026)"@en ;
+    rdfs:comment "The source spreadsheet does not record, per element, whether it came from the literature review or the expert consultation."@en .
+
+proj:domain-1
+    a skos:Concept ;
+    skos:inScheme proj:MetadataElementScheme ;
+    skos:topConceptOf proj:MetadataElementScheme ;
+    skos:notation "1" ;
+    skos:prefLabel "Study & Cohort Design"@en .
+
+proj:domain-2
+    a skos:Concept ;
+    skos:inScheme proj:MetadataElementScheme ;
+    skos:topConceptOf proj:MetadataElementScheme ;
+    skos:notation "2" ;
+    skos:prefLabel "Participant & Enrolment Characteristics"@en .
+
+proj:domain-3
+    a skos:Concept ;
+    skos:inScheme proj:MetadataElementScheme ;
+    skos:topConceptOf proj:MetadataElementScheme ;
+    skos:notation "3" ;
+    skos:prefLabel "Diagnostics & Testing Algorithm"@en .
+
+proj:domain-7
+    a skos:Concept ;
+    skos:inScheme proj:MetadataElementScheme ;
+    skos:topConceptOf proj:MetadataElementScheme ;
+    skos:notation "7" ;
+    skos:prefLabel "Case Classification & Severity"@en .
+
+proj:domain-12
+    a skos:Concept ;
+    skos:inScheme proj:MetadataElementScheme ;
+    skos:topConceptOf proj:MetadataElementScheme ;
+    skos:notation "12" ;
+    skos:prefLabel "Study-Level Administrative & Registry Metadata"@en .
+
+proj:element-study_title
+    a skos:Concept ;
+    skos:inScheme proj:MetadataElementScheme ;
+    skos:broader proj:domain-1 ;
+    skos:notation "1.1" ;
+    skos:prefLabel "Study Title"@en ;
+    skos:altLabel "study_title" ;
+    skos:definition "Full official title of the study or cohort as registered or published."@en ;
+    skos:scopeNote "Field type: text. Permissible values: Free text"@en ;
+    skos:note "Proposed tier: Critical"@en ;
+    dct:source proj:source-literature-review-expert-consultation ;
+    skos:closeMatch dct:title .
+
+proj:element-study_id_doi
+    a skos:Concept ;
+    skos:inScheme proj:MetadataElementScheme ;
+    skos:broader proj:domain-1 ;
+    skos:notation "1.2" ;
+    skos:prefLabel "Study DOI / Persistent Identifier"@en ;
+    skos:altLabel "study_id_doi" ;
+    skos:definition "Digital Object Identifier or other persistent identifier assigned to the study protocol, CRF, publication (see reuse section for dataset DOI)"@en ;
+    skos:scopeNote "Field type: text. Permissible values: DOI string (e.g. 10.xxxx/xxxxx) or URL"@en ;
+    skos:note "Proposed tier: Critical"@en ;
+    dct:source proj:source-literature-review-expert-consultation ;
+    skos:broadMatch dct:relation .
+
+proj:element-study_registry_id
+    a skos:Concept ;
+    skos:inScheme proj:MetadataElementScheme ;
+    skos:broader proj:domain-1 ;
+    skos:notation "1.3" ;
+    skos:prefLabel "Clinical Trial / Registry ID"@en ;
+    skos:altLabel "study_registry_id" ;
+    skos:definition "Registration number in ClinicalTrials.gov (NCT) or WHO ICTRP or equivalent national registry."@en ;
+    skos:scopeNote "Field type: text. Permissible values: NCT number or WHO ICTRP ID, alphanumeric ID (e.g. ISRCTN12345678; ACTRN12345678); 'Not registered' if absent"@en ;
+    skos:note "Proposed tier: Critical"@en ;
+    dct:source proj:source-literature-review-expert-consultation ;
+    skos:broadMatch dct:relation .
+
+proj:element-target_arboviruses
+    a skos:Concept ;
+    skos:inScheme proj:MetadataElementScheme ;
+    skos:broader proj:domain-1 ;
+    skos:notation "1.4" ;
+    skos:prefLabel "Target Arbovirus(es)"@en ;
+    skos:altLabel "target_arboviruses" ;
+    skos:definition "Arboviral pathogen(s) targeted for detection and/or characterisation in this study. Select all that apply."@en ;
+    skos:scopeNote "Field type: checkbox. Permissible values: DENV-1; DENV-2; DENV-3; DENV-4; ZIKV; CHIKV; OROV; Yellow fever virus; Other (specify)"@en ;
+    skos:note "Proposed tier: Critical"@en ;
+    dct:source proj:source-literature-review-expert-consultation ;
+    skos:broadMatch dct:subject .
+
+proj:element-countries_of_conduct
+    a skos:Concept ;
+    skos:inScheme proj:MetadataElementScheme ;
+    skos:broader proj:domain-1 ;
+    skos:notation "1.7" ;
+    skos:prefLabel "Countries of Conduct"@en ;
+    skos:altLabel "countries_of_conduct" ;
+    skos:definition "ISO 3166-1 alpha-2 country code(s) where study fieldwork was conducted. Multi-select."@en ;
+    skos:scopeNote "Field type: checkbox. Permissible values: ISO 3166-1 alpha-2 codes (e.g. BR, CO, SG, MX, PH)"@en ;
+    skos:note "Proposed tier: Critical"@en ;
+    dct:source proj:source-literature-review-expert-consultation ;
+    skos:closeMatch dct:spatial .
+
+proj:element-study_start_date
+    a skos:Concept ;
+    skos:inScheme proj:MetadataElementScheme ;
+    skos:broader proj:domain-1 ;
+    skos:notation "1.8" ;
+    skos:prefLabel "Study Start Date"@en ;
+    skos:altLabel "study_start_date" ;
+    skos:definition "Date of first participant enrolment or commencement of data collection (ISO 8601)."@en ;
+    skos:scopeNote "Field type: date. Permissible values: YYYY-MM-DD"@en ;
+    skos:note "Proposed tier: Critical"@en ;
+    dct:source proj:source-literature-review-expert-consultation ;
+    skos:closeMatch dcat:startDate .
+
+proj:element-study_end_date
+    a skos:Concept ;
+    skos:inScheme proj:MetadataElementScheme ;
+    skos:broader proj:domain-1 ;
+    skos:notation "1.9" ;
+    skos:prefLabel "Study End Date"@en ;
+    skos:altLabel "study_end_date" ;
+    skos:definition "Date of last participant follow-up visit or data collection closure (ISO 8601)."@en ;
+    skos:scopeNote "Field type: date. Permissible values: YYYY-MM-DD"@en ;
+    skos:note "Proposed tier: Critical"@en ;
+    dct:source proj:source-literature-review-expert-consultation ;
+    skos:closeMatch dcat:endDate .
+
+proj:element-study_population_size_enrolled
+    a skos:Concept ;
+    skos:inScheme proj:MetadataElementScheme ;
+    skos:broader proj:domain-1 ;
+    skos:notation "1.12" ;
+    skos:prefLabel "Total Enrolled Population Size"@en ;
+    skos:altLabel "study_population_size_enrolled" ;
+    skos:definition "Total number of participants enrolled into the study or cohort (integer)."@en ;
+    skos:scopeNote "Field type: integer. Permissible values: Positive integer; check not completed if enrollment ongoing"@en ;
+    skos:note "Proposed tier: Critical"@en ;
+    dct:source proj:source-literature-review-expert-consultation ;
+    skos:closeMatch healthdcatap:numberOfUniqueIndividuals .
+
+proj:element-enrolment_inclusion_criteria_met
+    a skos:Concept ;
+    skos:inScheme proj:MetadataElementScheme ;
+    skos:broader proj:domain-2 ;
+    skos:notation "2.11" ;
+    skos:prefLabel "Enrolment Inclusion Criteria Met"@en ;
+    skos:altLabel "enrolment_inclusion_criteria_met" ;
+    skos:definition "Free-text description of study-specific inclusion criteria confirmed at enrolment."@en ;
+    skos:scopeNote "Field type: text. Permissible values: Free text"@en ;
+    skos:note "Proposed tier: Critical"@en ;
+    dct:source proj:source-literature-review-expert-consultation ;
+    skos:exactMatch proj:inclusionCriteria .
+
+proj:element-enrolment_exclusion_criteria
+    a skos:Concept ;
+    skos:inScheme proj:MetadataElementScheme ;
+    skos:broader proj:domain-2 ;
+    skos:notation "2.12" ;
+    skos:prefLabel "Enrolment Exclusion Criteria"@en ;
+    skos:altLabel "enrolment_exclusion_criteria" ;
+    skos:definition "Free-text description of exclusion criteria assessed at enrolment."@en ;
+    skos:scopeNote "Field type: text. Permissible values: Free text"@en ;
+    skos:note "Proposed tier: Critical"@en ;
+    dct:source proj:source-literature-review-expert-consultation ;
+    skos:exactMatch proj:exclusionCriteria .
+
+proj:element-naat_performed
+    a skos:Concept ;
+    skos:inScheme proj:MetadataElementScheme ;
+    skos:broader proj:domain-3 ;
+    skos:notation "5.2" ;
+    skos:prefLabel "NAAT Performed"@en ;
+    skos:altLabel "naat_performed" ;
+    skos:definition "Whether a nucleic acid amplification test for the target arbovirus was performed on this participant."@en ;
+    skos:scopeNote "Field type: radio. Permissible values: Yes; No"@en ;
+    skos:note "Proposed tier: Critical"@en ;
+    dct:source proj:source-literature-review-expert-consultation ;
+    skos:relatedMatch healthdcatap:hasVariables ;
+    # Terminology codes for the test (no 'test performed' code exists)
+    skos:relatedMatch <https://loinc.org/7855-0/> ,
+        <https://loinc.org/81154-7/> ,
+        <http://snomed.info/id/69363007> ,
+        <http://snomed.info/id/398560008> .
+
+proj:element-naat_method
+    a skos:Concept ;
+    skos:inScheme proj:MetadataElementScheme ;
+    skos:broader proj:domain-3 ;
+    skos:notation "5.3" ;
+    skos:prefLabel "NAAT Method"@en ;
+    skos:altLabel "naat_method" ;
+    skos:definition "Specific nucleic acid amplification method used."@en ;
+    skos:scopeNote "Field type: dropdown. Permissible values: RT-PCR (conventional); Real-time RT-PCR; RT-LAMP; SHERLOCK/DETECTR; ddPCR; Metagenomic NGS; Other (specify); Not done"@en ;
+    skos:note "Proposed tier: Critical"@en ;
+    dct:source proj:source-literature-review-expert-consultation ;
+    skos:relatedMatch healthdcatap:hasVariables .
+
+proj:element-serology_igm_performed
+    a skos:Concept ;
+    skos:inScheme proj:MetadataElementScheme ;
+    skos:broader proj:domain-3 ;
+    skos:notation "5.6" ;
+    skos:prefLabel "IgM Serology Performed"@en ;
+    skos:altLabel "serology_igm_performed" ;
+    skos:definition "Whether anti-arbovirus IgM serology was performed on this participant."@en ;
+    skos:scopeNote "Field type: radio. Permissible values: Yes; No"@en ;
+    skos:note "Proposed tier: Critical"@en ;
+    dct:source proj:source-literature-review-expert-consultation ;
+    skos:relatedMatch healthdcatap:hasVariables ;
+    # Terminology codes for the test (no 'test performed' code exists)
+    skos:relatedMatch <https://loinc.org/29663-2/> ,
+        <http://snomed.info/id/409689006> .
+
+proj:element-serology_igg_performed
+    a skos:Concept ;
+    skos:inScheme proj:MetadataElementScheme ;
+    skos:broader proj:domain-3 ;
+    skos:notation "5.8" ;
+    skos:prefLabel "IgG Serology Performed"@en ;
+    skos:altLabel "serology_igg_performed" ;
+    skos:definition "Whether anti-arbovirus IgG serology was performed on this participant."@en ;
+    skos:scopeNote "Field type: radio. Permissible values: Yes; No"@en ;
+    skos:note "Proposed tier: Critical"@en ;
+    dct:source proj:source-literature-review-expert-consultation ;
+    skos:relatedMatch healthdcatap:hasVariables ;
+    # Terminology codes for the test (no 'test performed' code exists)
+    skos:relatedMatch <https://loinc.org/29661-6/> ,
+        <http://snomed.info/id/409691003> .
+
+proj:element-ns1_rdt_performed
+    a skos:Concept ;
+    skos:inScheme proj:MetadataElementScheme ;
+    skos:broader proj:domain-3 ;
+    skos:notation "5.10" ;
+    skos:prefLabel "NS1 Rapid Diagnostic Test Performed"@en ;
+    skos:altLabel "ns1_rdt_performed" ;
+    skos:definition "Whether an NS1 antigen rapid diagnostic test was performed on this participant."@en ;
+    skos:scopeNote "Field type: radio. Permissible values: Yes; No"@en ;
+    skos:note "Proposed tier: Critical"@en ;
+    dct:source proj:source-literature-review-expert-consultation ;
+    skos:relatedMatch healthdcatap:hasVariables ;
+    # Terminology codes for the test (no 'test performed' code exists)
+    skos:relatedMatch <https://loinc.org/75377-2/> ,
+        <http://snomed.info/id/122176006> .
+
+proj:element-case_status_definitions
+    a skos:Concept ;
+    skos:inScheme proj:MetadataElementScheme ;
+    skos:broader proj:domain-7 ;
+    skos:notation "7.2" ;
+    skos:prefLabel "Define case definitions if study specific"@en ;
+    skos:altLabel "case_status_definitions" ;
+    skos:definition "Provide description of case definitions if these are study specific"@en ;
+    skos:scopeNote "Field type: series of text boxes, one for each category. Permissible values: Confirmed_explain; Probable_explain; Suspected_explain; Indeterminate_explain; Excluded_explain"@en ;
+    skos:note "Proposed tier: Critical"@en ;
+    dct:source proj:source-literature-review-expert-consultation ;
+    skos:exactMatch proj:caseDefinitionScheme .
+
+proj:element-study_doi
+    a skos:Concept ;
+    skos:inScheme proj:MetadataElementScheme ;
+    skos:broader proj:domain-12 ;
+    skos:notation "12.1" ;
+    skos:prefLabel "Dataset DOI"@en ;
+    skos:altLabel "study_doi" ;
+    skos:definition "Digital Object Identifier assigned to the primary study dataset (N/A if not available)."@en ;
+    skos:scopeNote "Field type: text. Permissible values: DOI string (e.g. 10.xxxx/xxxxx); not available - study completed and data will not be shared; not available - study completed, data will be shared by the investigator or using a repository that does not issue DOIs; not available - study ongoing"@en ;
+    skos:note "Proposed tier: Critical"@en ;
+    dct:source proj:source-literature-review-expert-consultation ;
+    skos:broadMatch adms:identifier .
+
+proj:element-dataset_landing_page_url
+    a skos:Concept ;
+    skos:inScheme proj:MetadataElementScheme ;
+    skos:broader proj:domain-12 ;
+    skos:notation "12.2" ;
+    skos:prefLabel "Dataset Landing Page URL"@en ;
+    skos:altLabel "dataset_landing_page_url" ;
+    skos:definition "HTTPS URL of the human-readable landing page for the dataset (e.g. repository record)."@en ;
+    skos:scopeNote "Field type: text. Permissible values: HTTPS URL; not available - study completed and data will not be shared; not available - study completed, data will be shared by the investigator; not available - study ongoing"@en ;
+    skos:note "Proposed tier: Critical"@en ;
+    dct:source proj:source-literature-review-expert-consultation ;
+    skos:exactMatch dcat:landingPage .
+
+proj:element-clinicaltrials_gov_id
+    a skos:Concept ;
+    skos:inScheme proj:MetadataElementScheme ;
+    skos:broader proj:domain-12 ;
+    skos:notation "12.3" ;
+    skos:prefLabel "ClinicalTrials.gov Registration ID"@en ;
+    skos:altLabel "clinicaltrials_gov_id" ;
+    skos:definition "ClinicalTrials.gov registration number (NCT number) for the study."@en ;
+    skos:scopeNote "Field type: text. Permissible values: NCT number (e.g. NCT01234567); 'Not registered' if absent"@en ;
+    skos:note "Proposed tier: Critical"@en ;
+    dct:source proj:source-literature-review-expert-consultation ;
+    skos:broadMatch dct:relation .
+
+proj:element-who_ictrp_id
+    a skos:Concept ;
+    skos:inScheme proj:MetadataElementScheme ;
+    skos:broader proj:domain-12 ;
+    skos:notation "12.4" ;
+    skos:prefLabel "WHO ICTRP Registration ID"@en ;
+    skos:altLabel "who_ictrp_id" ;
+    skos:definition "WHO International Clinical Trials Registry Platform registration ID, if registered in an ICTRP-recognised primary registry."@en ;
+    skos:scopeNote "Field type: text. Permissible values: Alphanumeric ID (e.g. ISRCTN12345678; ACTRN12345678); 'Not registered' if absent"@en ;
+    skos:note "Proposed tier: Critical"@en ;
+    dct:source proj:source-literature-review-expert-consultation ;
+    skos:broadMatch dct:relation .
+
+proj:element-lead_institution_ror_id
+    a skos:Concept ;
+    skos:inScheme proj:MetadataElementScheme ;
+    skos:broader proj:domain-12 ;
+    skos:notation "12.5" ;
+    skos:prefLabel "Lead Institution ROR ID"@en ;
+    skos:altLabel "lead_institution_ror_id" ;
+    skos:definition "Research Organisation Registry (ROR) persistent identifier for the lead institution responsible for the study."@en ;
+    skos:scopeNote "Field type: text. Permissible values: ROR ID URL (e.g. https://ror.org/xxxxx)"@en ;
+    skos:note "Proposed tier: Critical"@en ;
+    dct:source proj:source-literature-review-expert-consultation ;
+    skos:closeMatch dct:creator .
+
+proj:element-principal_investigator_orcid
+    a skos:Concept ;
+    skos:inScheme proj:MetadataElementScheme ;
+    skos:broader proj:domain-12 ;
+    skos:notation "12.6" ;
+    skos:prefLabel "Principal Investigator ORCID iD"@en ;
+    skos:altLabel "principal_investigator_orcid" ;
+    skos:definition "ORCID persistent digital identifier for the principal investigator."@en ;
+    skos:scopeNote "Field type: text. Permissible values: ORCID iD URL (e.g. https://orcid.org/0000-0000-0000-0000)"@en ;
+    skos:note "Proposed tier: Critical"@en ;
+    dct:source proj:source-literature-review-expert-consultation ;
+    skos:closeMatch prov:qualifiedAttribution .
+
+proj:element-funder_name
+    a skos:Concept ;
+    skos:inScheme proj:MetadataElementScheme ;
+    skos:broader proj:domain-12 ;
+    skos:notation "12.8" ;
+    skos:prefLabel "Funder Name"@en ;
+    skos:altLabel "funder_name" ;
+    skos:definition "Name of the primary funding organisation or grant-awarding body for this study."@en ;
+    skos:scopeNote "Field type: text. Permissible values: Free text (full funder name)"@en ;
+    skos:note "Proposed tier: Critical"@en ;
+    dct:source proj:source-literature-review-expert-consultation ;
+    skos:closeMatch schema:funder .
+
+proj:element-healthdcatap_dataset_type
+    a skos:Concept ;
+    skos:inScheme proj:MetadataElementScheme ;
+    skos:broader proj:domain-12 ;
+    skos:notation "12.14" ;
+    skos:prefLabel "HealthDCAT-AP Dataset Type"@en ;
+    skos:altLabel "healthdcatap_dataset_type" ;
+    skos:definition "Dataset type classification per the HealthDCAT-AP application profile vocabulary."@en ;
+    skos:scopeNote "Field type: dropdown. Permissible values: Clinical trial; Observational study; Patient registry; Biobank; Administrative data; Electronic health records; Other (specify)"@en ;
+    skos:note "Proposed tier: Critical"@en ;
+    dct:source proj:source-literature-review-expert-consultation ;
+    skos:closeMatch prov:wasGeneratedBy .
+
+proj:element-healthdcatap_health_theme
+    a skos:Concept ;
+    skos:inScheme proj:MetadataElementScheme ;
+    skos:broader proj:domain-12 ;
+    skos:notation "12.15" ;
+    skos:prefLabel "HealthDCAT-AP Health Theme"@en ;
+    skos:altLabel "healthdcatap_health_theme" ;
+    skos:definition "Primary health theme category for this dataset per the HealthDCAT-AP controlled vocabulary."@en ;
+    skos:scopeNote "Field type: dropdown. Permissible values: Infectious disease — dengue; Infectious disease — arboviral; Infectious disease — Zika; Infectious disease — Chikungunya; Infectious disease — other; Public health surveillance; Genomics / molecular epidemiology; Other (specify)"@en ;
+    skos:note "Proposed tier: Critical"@en ;
+    dct:source proj:source-literature-review-expert-consultation ;
+    skos:exactMatch healthdcatap:healthTheme .

@@ -1,0 +1,317 @@
+# =====================================================================
+# CONTAGIO project terms and value schemes v0.1.0
+# Three properties and four value schemes in the provisional project
+# namespace https://w3id.org/contagio/terms# (not yet registered).
+# None of these terms sits in a healthdcatap:, dcat: or dct: namespace.
+# =====================================================================
+
+@prefix rdf:          <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:         <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:          <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct:          <http://purl.org/dc/terms/> .
+@prefix dcat:         <http://www.w3.org/ns/dcat#> .
+@prefix dcatap:       <http://data.europa.eu/r5r/> .
+@prefix healthdcatap: <http://healthdataportal.eu/ns/health#> .
+@prefix foaf:         <http://xmlns.com/foaf/0.1/> .
+@prefix vcard:        <http://www.w3.org/2006/vcard/ns#> .
+@prefix prov:         <http://www.w3.org/ns/prov#> .
+@prefix odrl:         <http://www.w3.org/ns/odrl/2/> .
+@prefix dpv:          <https://w3id.org/dpv#> .
+@prefix dpv-pd:       <https://w3id.org/dpv/dpv-pd#> .
+@prefix adms:         <http://www.w3.org/ns/adms#> .
+@prefix spdx:         <http://spdx.org/rdf/terms#> .
+@prefix skos:         <http://www.w3.org/2004/02/skos/core#> .
+@prefix cv:           <http://data.europa.eu/m8g/> .
+@prefix geodcatap:    <http://data.europa.eu/930/> .
+@prefix dqv:          <http://www.w3.org/ns/dqv#> .
+@prefix oa:           <http://www.w3.org/ns/oa#> .
+@prefix csvw:         <http://www.w3.org/ns/csvw#> .
+@prefix eli:          <http://data.europa.eu/eli/ontology#> .
+@prefix time:         <http://www.w3.org/2006/time#> .
+@prefix ex:           <https://catalogue.example.org/id/> .
+# Additions for this repository
+@prefix proj:         <https://w3id.org/contagio/terms#> .
+@prefix sh:           <http://www.w3.org/ns/shacl#> .
+@prefix owl:          <http://www.w3.org/2002/07/owl#> .
+@prefix schema:       <https://schema.org/> .
+
+<https://w3id.org/contagio/terms>
+    a owl:Ontology ;
+    dct:title "CONTAGIO project terms for arboviral study metadata"@en ;
+    dct:description "Terms defined because no adequate term exists in HealthDCAT-AP, DCAT-AP, DCAT, DCMI Metadata Terms or the other vocabularies listed in the README. The namespace IRI is a placeholder pending registration with w3id.org."@en ;
+    owl:versionInfo "0.1.0" .
+
+proj:inclusionCriteria
+    a rdf:Property , owl:DatatypeProperty ;
+    rdfs:label "inclusion criteria"@en ;
+    rdfs:comment "Free-text description of study-specific inclusion criteria confirmed at enrolment."@en ;
+    rdfs:isDefinedBy <https://w3id.org/contagio/terms> ;
+    rdfs:domain dcat:Dataset ;
+    rdfs:range rdf:langString ;
+    skos:broadMatch healthdcatap:populationCoverage .
+
+proj:exclusionCriteria
+    a rdf:Property , owl:DatatypeProperty ;
+    rdfs:label "exclusion criteria"@en ;
+    rdfs:comment "Free-text description of exclusion criteria assessed at enrolment."@en ;
+    rdfs:isDefinedBy <https://w3id.org/contagio/terms> ;
+    rdfs:domain dcat:Dataset ;
+    rdfs:range rdf:langString ;
+    skos:broadMatch healthdcatap:populationCoverage .
+
+proj:caseDefinitionScheme
+    a rdf:Property , owl:ObjectProperty ;
+    rdfs:label "case definition scheme"@en ;
+    rdfs:comment "Links a dataset to a SKOS concept scheme holding the study-specific case definitions (one concept per case status category, with the definition in skos:definition)."@en ;
+    rdfs:isDefinedBy <https://w3id.org/contagio/terms> ;
+    rdfs:domain dcat:Dataset ;
+    rdfs:range skos:ConceptScheme ;
+    skos:broadMatch dct:conformsTo .
+
+proj:NAATMethodScheme
+    a skos:ConceptScheme ;
+    dct:title "NAAT method (CONTAGIO value set)"@en ;
+    rdfs:isDefinedBy <https://w3id.org/contagio/terms> ;
+    skos:scopeNote "Permissible values of naat_method, verbatim from the source spreadsheet, mapped to OBI and NCIT classes confirmed on OLS4 (30 Nov 2026). OBI_0001170 does not distinguish conventional from real-time RT-PCR (closeMatch). No reverse-transcription LAMP class exists; OBI_0002731 is pathogen detection by LAMP (broadMatch). NCIT_C166064 droplet digital PCR has no RT step (closeMatch). No class exists in OBI, NCIT or EFO for CRISPR-based detection (SHERLOCK/DETECTR)."@en ;
+    skos:hasTopConcept proj:naat-method-rt-pcr ,
+        proj:naat-method-real-time-rt-pcr ,
+        proj:naat-method-rt-lamp ,
+        proj:naat-method-sherlock-detectr ,
+        proj:naat-method-ddpcr ,
+        proj:naat-method-metagenomic-ngs ,
+        proj:naat-method-other ,
+        proj:naat-method-not-done .
+
+proj:naat-method-rt-pcr
+    a skos:Concept ;
+    skos:inScheme proj:NAATMethodScheme ;
+    skos:topConceptOf proj:NAATMethodScheme ;
+    skos:prefLabel "RT-PCR (conventional)"@en ;
+    skos:closeMatch <http://purl.obolibrary.org/obo/OBI_0001170> .
+
+proj:naat-method-real-time-rt-pcr
+    a skos:Concept ;
+    skos:inScheme proj:NAATMethodScheme ;
+    skos:topConceptOf proj:NAATMethodScheme ;
+    skos:prefLabel "Real-time RT-PCR"@en ;
+    skos:exactMatch <http://purl.obolibrary.org/obo/OBI_0000911> .
+
+proj:naat-method-rt-lamp
+    a skos:Concept ;
+    skos:inScheme proj:NAATMethodScheme ;
+    skos:topConceptOf proj:NAATMethodScheme ;
+    skos:prefLabel "RT-LAMP"@en ;
+    skos:broadMatch <http://purl.obolibrary.org/obo/OBI_0002731> .
+
+proj:naat-method-sherlock-detectr
+    a skos:Concept ;
+    skos:inScheme proj:NAATMethodScheme ;
+    skos:topConceptOf proj:NAATMethodScheme ;
+    skos:prefLabel "SHERLOCK/DETECTR"@en .
+
+proj:naat-method-ddpcr
+    a skos:Concept ;
+    skos:inScheme proj:NAATMethodScheme ;
+    skos:topConceptOf proj:NAATMethodScheme ;
+    skos:prefLabel "ddPCR"@en ;
+    skos:closeMatch <http://purl.obolibrary.org/obo/NCIT_C166064> .
+
+proj:naat-method-metagenomic-ngs
+    a skos:Concept ;
+    skos:inScheme proj:NAATMethodScheme ;
+    skos:topConceptOf proj:NAATMethodScheme ;
+    skos:prefLabel "Metagenomic NGS"@en ;
+    skos:closeMatch <http://purl.obolibrary.org/obo/OBI_0002768> ;
+    skos:broadMatch <http://purl.obolibrary.org/obo/OBI_0002623> .
+
+proj:naat-method-other
+    a skos:Concept ;
+    skos:inScheme proj:NAATMethodScheme ;
+    skos:topConceptOf proj:NAATMethodScheme ;
+    skos:prefLabel "Other (specify)"@en .
+
+proj:naat-method-not-done
+    a skos:Concept ;
+    skos:inScheme proj:NAATMethodScheme ;
+    skos:topConceptOf proj:NAATMethodScheme ;
+    skos:prefLabel "Not done"@en .
+
+proj:CaseStatusScheme
+    a skos:ConceptScheme ;
+    dct:title "Case status categories (CONTAGIO value set)"@en ;
+    rdfs:isDefinedBy <https://w3id.org/contagio/terms> ;
+    skos:scopeNote "Categories for which a study-specific case definition is provided (case_status_definitions)."@en ;
+    skos:hasTopConcept proj:case-status-confirmed ,
+        proj:case-status-probable ,
+        proj:case-status-suspected ,
+        proj:case-status-indeterminate ,
+        proj:case-status-excluded .
+
+proj:case-status-confirmed
+    a skos:Concept ;
+    skos:inScheme proj:CaseStatusScheme ;
+    skos:topConceptOf proj:CaseStatusScheme ;
+    skos:prefLabel "Confirmed"@en .
+
+proj:case-status-probable
+    a skos:Concept ;
+    skos:inScheme proj:CaseStatusScheme ;
+    skos:topConceptOf proj:CaseStatusScheme ;
+    skos:prefLabel "Probable"@en .
+
+proj:case-status-suspected
+    a skos:Concept ;
+    skos:inScheme proj:CaseStatusScheme ;
+    skos:topConceptOf proj:CaseStatusScheme ;
+    skos:prefLabel "Suspected"@en .
+
+proj:case-status-indeterminate
+    a skos:Concept ;
+    skos:inScheme proj:CaseStatusScheme ;
+    skos:topConceptOf proj:CaseStatusScheme ;
+    skos:prefLabel "Indeterminate"@en .
+
+proj:case-status-excluded
+    a skos:Concept ;
+    skos:inScheme proj:CaseStatusScheme ;
+    skos:topConceptOf proj:CaseStatusScheme ;
+    skos:prefLabel "Excluded"@en .
+
+proj:DatasetTypeScheme
+    a skos:ConceptScheme ;
+    dct:title "Dataset type (CONTAGIO value set with HealthDCAT-AP crosswalks)"@en ;
+    rdfs:isDefinedBy <https://w3id.org/contagio/terms> ;
+    skos:scopeNote "Crosswalks to two HealthDCAT-AP Release 8 codelists, checked against the codelist files and Regulation (EU) 2025/327 Article 51(1): the health-activity codelist (dct:type of the prov:Activity that generated the dataset, the primary target for this element) and the health-category codelist (healthdcatap:healthCategory, mandatory in Release 8). EHCT covers only trials and studies under Regulations (EU) 536/2014, 2024/1938, 2017/745 and 2017/746. RQSH applies only after the first publication of the related results. The health-activity codelist has no EHR value, so EHR datasets rely on health category EHRS."@en ;
+    skos:hasTopConcept proj:dataset-type-clinical-trial ,
+        proj:dataset-type-observational-study ,
+        proj:dataset-type-patient-registry ,
+        proj:dataset-type-biobank ,
+        proj:dataset-type-administrative-data ,
+        proj:dataset-type-electronic-health-records ,
+        proj:dataset-type-other .
+
+proj:dataset-type-clinical-trial
+    a skos:Concept ;
+    skos:inScheme proj:DatasetTypeScheme ;
+    skos:topConceptOf proj:DatasetTypeScheme ;
+    skos:prefLabel "Clinical trial"@en ;
+    skos:exactMatch <https://hdeu-dcat.data.health.europa.eu/resource/authority/health-activity/CLINICAL_TRIAL> ;
+    skos:closeMatch <https://hdeu-dcat.data.health.europa.eu/resource/authority/healthcategories/EHCT> .
+
+proj:dataset-type-observational-study
+    a skos:Concept ;
+    skos:inScheme proj:DatasetTypeScheme ;
+    skos:topConceptOf proj:DatasetTypeScheme ;
+    skos:prefLabel "Observational study"@en ;
+    skos:closeMatch <https://hdeu-dcat.data.health.europa.eu/resource/authority/health-activity/OBSERVATIONAL_DATA> ;
+    skos:narrowMatch <https://hdeu-dcat.data.health.europa.eu/resource/authority/health-activity/COHORT> ;
+    skos:closeMatch <https://hdeu-dcat.data.health.europa.eu/resource/authority/healthcategories/RQSH> .
+
+proj:dataset-type-patient-registry
+    a skos:Concept ;
+    skos:inScheme proj:DatasetTypeScheme ;
+    skos:topConceptOf proj:DatasetTypeScheme ;
+    skos:prefLabel "Patient registry"@en ;
+    skos:closeMatch <https://hdeu-dcat.data.health.europa.eu/resource/authority/health-activity/MEDICAL_REGISTRY> ;
+    skos:relatedMatch <https://hdeu-dcat.data.health.europa.eu/resource/authority/health-activity/HEALTH_REGISTRIES> ;
+    skos:closeMatch <https://hdeu-dcat.data.health.europa.eu/resource/authority/healthcategories/MRMR> ;
+    skos:relatedMatch <https://hdeu-dcat.data.health.europa.eu/resource/authority/healthcategories/PHDR> .
+
+proj:dataset-type-biobank
+    a skos:Concept ;
+    skos:inScheme proj:DatasetTypeScheme ;
+    skos:topConceptOf proj:DatasetTypeScheme ;
+    skos:prefLabel "Biobank"@en ;
+    skos:closeMatch <https://hdeu-dcat.data.health.europa.eu/resource/authority/health-activity/BIOBANK_COLLECTION> ;
+    skos:closeMatch <https://hdeu-dcat.data.health.europa.eu/resource/authority/healthcategories/EINS> .
+
+proj:dataset-type-administrative-data
+    a skos:Concept ;
+    skos:inScheme proj:DatasetTypeScheme ;
+    skos:topConceptOf proj:DatasetTypeScheme ;
+    skos:prefLabel "Administrative data"@en ;
+    skos:relatedMatch <https://hdeu-dcat.data.health.europa.eu/resource/authority/health-activity/ADMINISTRATIVE_PROCESSES> ;
+    skos:closeMatch <https://hdeu-dcat.data.health.europa.eu/resource/authority/healthcategories/HRAD> .
+
+proj:dataset-type-electronic-health-records
+    a skos:Concept ;
+    skos:inScheme proj:DatasetTypeScheme ;
+    skos:topConceptOf proj:DatasetTypeScheme ;
+    skos:prefLabel "Electronic health records"@en ;
+    skos:relatedMatch <https://hdeu-dcat.data.health.europa.eu/resource/authority/health-activity/HOSPITAL_RECORDS> ;
+    skos:exactMatch <https://hdeu-dcat.data.health.europa.eu/resource/authority/healthcategories/EHRS> .
+
+proj:dataset-type-other
+    a skos:Concept ;
+    skos:inScheme proj:DatasetTypeScheme ;
+    skos:topConceptOf proj:DatasetTypeScheme ;
+    skos:prefLabel "Other (specify)"@en .
+
+proj:HealthThemeScheme
+    a skos:ConceptScheme ;
+    dct:title "Health theme (CONTAGIO value set with HealthDCAT-AP crosswalk)"@en ;
+    rdfs:isDefinedBy <https://w3id.org/contagio/terms> ;
+    skos:scopeNote "Crosswalk to the HealthDCAT-AP Release 8 health-theme codelist, checked against health-theme.rdf (30 Nov 2026). VECTOR_DISEASES ('Vector-borne & zoonotic viral diseases') is the only theme whose definition names arboviruses. No theme covers surveillance or pathogen genomics as such: surveillance is recorded as the production activity (health-activity HEALTH_SURVEILLANCE or DISEASE_MONITORING) and pathogen data as health category RPDG. 'Infectious disease — other' has no single theme and needs the theme of the specific disease."@en ;
+    skos:hasTopConcept proj:health-theme-dengue ,
+        proj:health-theme-arboviral ,
+        proj:health-theme-zika ,
+        proj:health-theme-chikungunya ,
+        proj:health-theme-infectious-other ,
+        proj:health-theme-surveillance ,
+        proj:health-theme-genomics ,
+        proj:health-theme-other .
+
+proj:health-theme-dengue
+    a skos:Concept ;
+    skos:inScheme proj:HealthThemeScheme ;
+    skos:topConceptOf proj:HealthThemeScheme ;
+    skos:prefLabel "Infectious disease — dengue"@en ;
+    skos:broadMatch <https://hdeu-dcat.data.health.europa.eu/resource/authority/health-theme/VECTOR_DISEASES> .
+
+proj:health-theme-arboviral
+    a skos:Concept ;
+    skos:inScheme proj:HealthThemeScheme ;
+    skos:topConceptOf proj:HealthThemeScheme ;
+    skos:prefLabel "Infectious disease — arboviral"@en ;
+    skos:broadMatch <https://hdeu-dcat.data.health.europa.eu/resource/authority/health-theme/VECTOR_DISEASES> .
+
+proj:health-theme-zika
+    a skos:Concept ;
+    skos:inScheme proj:HealthThemeScheme ;
+    skos:topConceptOf proj:HealthThemeScheme ;
+    skos:prefLabel "Infectious disease — Zika"@en ;
+    skos:broadMatch <https://hdeu-dcat.data.health.europa.eu/resource/authority/health-theme/VECTOR_DISEASES> .
+
+proj:health-theme-chikungunya
+    a skos:Concept ;
+    skos:inScheme proj:HealthThemeScheme ;
+    skos:topConceptOf proj:HealthThemeScheme ;
+    skos:prefLabel "Infectious disease — Chikungunya"@en ;
+    skos:broadMatch <https://hdeu-dcat.data.health.europa.eu/resource/authority/health-theme/VECTOR_DISEASES> .
+
+proj:health-theme-infectious-other
+    a skos:Concept ;
+    skos:inScheme proj:HealthThemeScheme ;
+    skos:topConceptOf proj:HealthThemeScheme ;
+    skos:prefLabel "Infectious disease — other"@en .
+
+proj:health-theme-surveillance
+    a skos:Concept ;
+    skos:inScheme proj:HealthThemeScheme ;
+    skos:topConceptOf proj:HealthThemeScheme ;
+    skos:prefLabel "Public health surveillance"@en ;
+    skos:relatedMatch <https://hdeu-dcat.data.health.europa.eu/resource/authority/health-activity/HEALTH_SURVEILLANCE> .
+
+proj:health-theme-genomics
+    a skos:Concept ;
+    skos:inScheme proj:HealthThemeScheme ;
+    skos:topConceptOf proj:HealthThemeScheme ;
+    skos:prefLabel "Genomics / molecular epidemiology"@en ;
+    skos:relatedMatch <https://hdeu-dcat.data.health.europa.eu/resource/authority/healthcategories/RPDG> .
+
+proj:health-theme-other
+    a skos:Concept ;
+    skos:inScheme proj:HealthThemeScheme ;
+    skos:topConceptOf proj:HealthThemeScheme ;
+    skos:prefLabel "Other (specify)"@en .
+
